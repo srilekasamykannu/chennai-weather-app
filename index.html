@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chennai Weather App</title>
+<style>
+body{font-family:Arial;text-align:center;background:#e0f7fa;padding:30px}
+.box{background:white;padding:20px;border-radius:15px;max-width:350px;margin:auto;box-shadow:0 4px 10px #aaa}
+button{background:#0288d1;color:white;border:none;padding:10px 20px;border-radius:8px;font-size:16px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🌦️ Chennai Weather</h1>
+<h2 id="temp">-- °C</h2>
+<p id="desc">Click button to get live weather</p>
+<button onclick="getWeather()">Get Live Weather</button>
+<p>Made by Srileka - Day 7 Project</p>
+</div>
+<script>
+async function getWeather(){
+document.getElementById("desc").innerText="Loading...";
+let res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=13.08&longitude=80.27&current=temperature_2m,weather_code");
+let data = await res.json();
+let t = data.current.temperature_2m;
+document.getElementById("temp").innerText = t + " °C";
+document.getElementById("desc").innerText = "Live Chennai Weather - Code: " + data.current.weather_code;
+}
+</script>
+</body>
+</html>
